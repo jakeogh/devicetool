@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "devicetool"
-version = "1!0.0.1787634047"
+version = "1!0.0.1787634086"
 description = "Functions related to block devices"
 authors = [
     { name = "Justin Keogh", email = "github.com@v6y.net" },
@@ -14,7 +14,7 @@ dependencies = [
     "asserttool @ git+https://github.com/jakeogh/asserttool@4bd23a06c2161e488415acde89c29537e6720cc1",
     "click-auto-help @ git+https://github.com/jakeogh/click-auto-help@c53f57c78529a51ae9b03f579d7ee6f2d63ca03a",
     "clicktool @ git+https://github.com/jakeogh/clicktool@4bc98af7590652693aef664af7485acde40688c2",
-    "devicefilesystemtool @ git+https://github.com/jakeogh/devicefilesystemtool@be481bbbdbe5c88f5a6f00d71cb9a32320e7bae4",
+    "devicefilesystemtool @ git+https://github.com/jakeogh/devicefilesystemtool@7dded0884713569b0b528fb54dfcd7ad0b8c851f",
     "eprint @ git+https://github.com/jakeogh/eprint@6ee1deca0c24b684eb5093247d6bd22e11f1b057",
     "hs @ git+https://github.com/jakeogh/hs@b33c88f35cd24e773fea6ca4758193c9e815536d",
     "mounttool @ git+https://github.com/jakeogh/mounttool@1dc451c21a89a45ffb69161a6ed7432c8192d9a6",
