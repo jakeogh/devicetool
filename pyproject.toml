@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "devicetool"
-version = "1!0.0.1787634086"
+version = "1!0.0.1787634108"
 description = "Functions related to block devices"
 authors = [
     { name = "Justin Keogh", email = "github.com@v6y.net" },
