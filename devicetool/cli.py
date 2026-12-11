@@ -16,16 +16,15 @@ from devicefilesystemtool import write as create_filesystem
 from eprint import eprint
 from mounttool import block_special_path_is_mounted
 from pathtool import path_is_block_special
-from pathtool import wait_for_block_special_device_to_exist
 from timestamptool import get_timestamp
 from warntool import warn
 
-from devicetool import add_partition_number_to_device
 from devicetool import device_is_not_a_partition
 from devicetool import get_block_device_size
 from devicetool import get_partuuid_for_partition
 from devicetool import get_root_device
 from devicetool import write_output
+from devicetool import write_partition
 
 _parted = hs.Command("parted")
 _cryptsetup = hs.Command("cryptsetup")
@@ -279,46 +278,17 @@ def write_efi_partition(
             symlink_ok=True,
         )
 
-    _parted(
-        "--align",
-        "minimal",
-        device.as_posix(),
-        "--script",
-        "--",
-        "mkpart",
-        "primary",
-        start,
-        end,
-        _out=sys.stdout,
-        _err=sys.stderr,
-    )
-    _parted(
-        device.as_posix(),
-        "--script",
-        "--",
-        "name",
-        str(partition_number),
-        "EFI",
-        _out=sys.stdout,
-        _err=sys.stderr,
-    )
-    _parted(
-        device.as_posix(),
-        "--script",
-        "--",
-        "set",
-        str(partition_number),
-        "boot",
-        "on",
-        _out=sys.stdout,
-        _err=sys.stderr,
-    )
-
-    fat16_partition_device = add_partition_number_to_device(
+    fat16_partition_device = write_partition(
         device=device,
         partition_number=partition_number,
+        start=start,
+        end=end,
+        name="EFI",
+        align="minimal",
+        fs_type=None,
+        flags=("boot",),
+        typecode=None,
     )
-    wait_for_block_special_device_to_exist(device=fat16_partition_device)
 
     ctx.invoke(
         create_filesystem,
@@ -388,45 +358,17 @@ def write_grub_bios_partition(
             symlink_ok=True,
         )
 
-    _parted(
-        device.as_posix(),
-        "--align",
-        "minimal",
-        "--script",
-        "--",
-        "mkpart",
-        "primary",
-        start,
-        end,
-        _out=sys.stdout,
-        _err=sys.stderr,
-    )
-    _parted(
-        device.as_posix(),
-        "--script",
-        "--",
-        "name",
-        str(partition_number),
-        "BIOSGRUB",
-        _out=sys.stdout,
-        _err=sys.stderr,
-    )
-    _parted(
-        device.as_posix(),
-        "--script",
-        "--",
-        "set",
-        str(partition_number),
-        "bios_grub",
-        "on",
-        _out=sys.stdout,
-        _err=sys.stderr,
-    )
-    grub_bios_partition_device = add_partition_number_to_device(
+    write_partition(
         device=device,
         partition_number=partition_number,
+        start=start,
+        end=end,
+        name="BIOSGRUB",
+        align="minimal",
+        fs_type=None,
+        flags=("bios_grub",),
+        typecode=None,
     )
-    wait_for_block_special_device_to_exist(device=grub_bios_partition_device)
 
 
 @cli.command()

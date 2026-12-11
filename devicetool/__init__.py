@@ -11,3 +11,4 @@ from .devicetool import get_root_device as get_root_device
 from .devicetool import path_is_block_special as path_is_block_special
 from .devicetool import safety_check_devices as safety_check_devices
 from .devicetool import write_output as write_output
+from .devicetool import write_partition as write_partition

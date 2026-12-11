@@ -9,6 +9,7 @@ from asserttool import ic
 from eprint import eprint
 from mounttool import block_special_path_is_mounted
 from pathtool import path_is_block_special
+from pathtool import wait_for_block_special_device_to_exist
 from warntool import warn
 
 
@@ -105,6 +106,39 @@ def add_partition_number_to_device(*, device: Path, partition_number: int) -> Pa
     if device.name.startswith("nvme") or device.name.startswith("mmcblk"):
         return Path(f"{device.as_posix()}p{partition_number}")
     return Path(f"{device.as_posix()}{partition_number}")
+
+
+def write_partition(
+    *,
+    device: Path,
+    partition_number: int,
+    start: str,
+    end: str,
+    name: str,
+    align: str,
+    fs_type: None | str,
+    flags: tuple[str, ...],
+    typecode: None | str,
+) -> Path:
+    """Partition partition_number of device, from start to end, and its
+    device node once udev has made it. fs_type and flags are parted's;
+    typecode is sgdisk's."""
+    parted = hs.Command("parted")
+    mkpart = ["mkpart", "primary", *(() if fs_type is None else (fs_type,)), start, end]
+    parted("--align", align, device.as_posix(), "--script", "--", *mkpart, _out=sys.stdout, _err=sys.stderr)
+    parted(device.as_posix(), "--script", "--", "name", str(partition_number), name, _out=sys.stdout, _err=sys.stderr)
+    for flag in flags:
+        parted(
+            device.as_posix(), "--script", "--", "set", str(partition_number), flag, "on",
+            _out=sys.stdout, _err=sys.stderr,
+        )
+    if typecode is not None:
+        hs.Command("sgdisk")(
+            f"--typecode={partition_number}:{typecode}", device.as_posix(), _out=sys.stdout, _err=sys.stderr
+        )
+    partition = add_partition_number_to_device(device=device, partition_number=partition_number)
+    wait_for_block_special_device_to_exist(device=partition)
+    return partition
 
 
 def get_partuuid_for_partition(partition: Path) -> str:
