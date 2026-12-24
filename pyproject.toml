@@ -4,22 +4,22 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "devicetool"
-version = "1!0.0.1798142019"
+version = "1!0.0.1798150673"
 description = "Functions related to block devices"
 authors = [
     { name = "Justin Keogh", email = "github.com@v6y.net" },
 ]
 dependencies = [
     "click",
-    "asserttool @ git+https://github.com/jakeogh/asserttool@c1ff858e2c8d3de959747650934f48bfbe98777d",
-    "click-auto-help @ git+https://github.com/jakeogh/click-auto-help@3bddf633cb62ada70968ac16aea5a6c484e6459b",
+    "asserttool @ git+https://github.com/jakeogh/asserttool@1d743e1ec937d78aa668fcfd8f2e8fbf0b7c5dde",
+    "click-auto-help @ git+https://github.com/jakeogh/click-auto-help@8457eb865adf1a487c345f91b218503394eeae08",
     "clicktool @ git+https://github.com/jakeogh/clicktool@654c8b182bb8abe07e62c80531b562d5a742fdaf",
-    "devicefilesystemtool @ git+https://github.com/jakeogh/devicefilesystemtool@73b723f781a2285ea5054018d246e02f8797d64c",
+    "devicefilesystemtool @ git+https://github.com/jakeogh/devicefilesystemtool@60fcba0dae02334487a98723cd16b20d34de1b94",
     "eprint @ git+https://github.com/jakeogh/eprint@6ee1deca0c24b684eb5093247d6bd22e11f1b057",
     "hs @ git+https://github.com/jakeogh/hs@38f44d64cc8d12c41c5e6b470c3313a7a37c6f57",
-    "mounttool @ git+https://github.com/jakeogh/mounttool@95dd3d9e4d1c9b7c3ec3ec8620044c4fe32d140c",
+    "mounttool @ git+https://github.com/jakeogh/mounttool@4f5324c91e2e74a907a76f5d2f1a8f4c1315755a",
     "pathtool @ git+https://github.com/jakeogh/pathtool@1c560f31a11702dea8abc90ffd00bb70bcd532c1",
-    "timestamptool @ git+https://github.com/jakeogh/timestamptool@a718b9e3d4aeb83afa9821b24f5ceca3fd10b51c",
+    "timestamptool @ git+https://github.com/jakeogh/timestamptool@0df4117a9bffdc12cb50ebac49f3481f58af7ac0",
     "warntool @ git+https://github.com/jakeogh/warntool@162c75b14cb14447f5553be06fd3a1bc85b8b6f8",
 ]
 license = "ISC"
